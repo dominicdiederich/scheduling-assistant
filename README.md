@@ -1,2 +1,0 @@
-# scheduling-assistant
-Scheduling assistant

@@ -1,0 +1,279 @@
+:root {
+  --bg-cream: #fffaf0;
+  --bg-sky: #e4f3ff;
+  --ink-900: #102238;
+  --ink-700: #284766;
+  --ink-500: #4a6683;
+  --panel: rgba(255, 255, 255, 0.78);
+  --panel-strong: #ffffff;
+  --line: rgba(16, 34, 56, 0.14);
+  --accent: #0c7c90;
+  --accent-strong: #095f6e;
+  --danger: #b00020;
+  --shadow-lg: 0 20px 50px rgba(15, 30, 50, 0.16);
+  --shadow-sm: 0 5px 14px rgba(15, 30, 50, 0.1);
+}
+
+#root {
+  min-height: 100vh;
+  margin: 0;
+  padding: 28px 16px 40px;
+  font-family: Arial, sans-serif;
+  color: var(--ink-900);
+  background:
+    radial-gradient(circle at 0% 0%, #d3ecff 0%, transparent 46%),
+    radial-gradient(circle at 100% 100%, #ffe3bb 0%, transparent 44%),
+    linear-gradient(140deg, var(--bg-cream), var(--bg-sky));
+}
+
+.app-shell {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  padding: 26px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(8px);
+}
+
+.app-title {
+  margin: 0 0 14px;
+  font-size: clamp(1.7rem, 2.7vw, 2.3rem);
+  letter-spacing: 0.02em;
+  color: var(--ink-900);
+}
+
+.app-status,
+.app-error,
+.event-line {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  color: var(--ink-700);
+}
+
+.app-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.app-panel,
+.search-panel {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-panel {
+  margin-top: 16px;
+}
+
+.search-title {
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.row-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.row-wrap:last-child {
+  margin-bottom: 0;
+}
+
+.inline-note {
+  color: var(--ink-500);
+  font-size: 0.9rem;
+}
+
+.inline-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-700);
+  font-size: 0.93rem;
+}
+
+.quick-actions {
+  margin: 14px 0 18px;
+}
+
+.mode-switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f6fbff;
+}
+
+.mode-btn {
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-700);
+  padding: 0.5rem 0.7rem;
+  min-width: 78px;
+}
+
+.mode-btn:hover:not(:disabled) {
+  background: #d7eef6;
+  color: var(--ink-900);
+  box-shadow: none;
+  transform: none;
+}
+
+.mode-btn.active {
+  background: var(--accent);
+  color: #f6fdff;
+}
+
+.ranges-panel {
+  margin-top: 10px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0.52rem 0.85rem;
+  background: var(--accent);
+  color: #f6fdff;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--accent-strong);
+  box-shadow: 0 7px 14px rgba(9, 95, 110, 0.28);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+input {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.5rem 0.6rem;
+  background: #fff;
+  color: var(--ink-900);
+}
+
+select {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.45rem 0.55rem;
+  background: #fff;
+  color: var(--ink-900);
+}
+
+input[type="color"] {
+  width: 44px;
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: 6px;
+}
+
+input:focus {
+  outline: 2px solid rgba(12, 124, 144, 0.3);
+  outline-offset: 1px;
+}
+
+select:focus {
+  outline: 2px solid rgba(12, 124, 144, 0.3);
+  outline-offset: 1px;
+}
+
+.mini-input {
+  width: 72px;
+}
+
+.react-calendar {
+  width: 100%;
+  border: 1px solid var(--line) !important;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.react-calendar button {
+  color: var(--ink-900);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.react-calendar button:hover:not(:disabled) {
+  color: var(--ink-900);
+  background: #e8f5ff;
+  box-shadow: none;
+  transform: none;
+}
+
+.react-calendar__navigation {
+  background: linear-gradient(180deg, #f7fbff, #edf7ff);
+}
+
+.react-calendar__month-view__weekdays {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.68rem;
+  color: var(--ink-500);
+}
+
+@media (max-width: 720px) {
+  #root {
+    padding: 14px 10px 24px;
+  }
+
+  .app-shell {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .row-wrap {
+    gap: 8px;
+  }
+
+  button,
+  input,
+  select {
+    width: 100%;
+  }
+
+  .inline-label {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .mini-input {
+    width: 88px;
+  }
+}
